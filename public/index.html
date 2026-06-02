@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechJobs — Software Engineering Job Finder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="16 18 22 12 16 6"></polyline>
+          <polyline points="8 6 2 12 8 18"></polyline>
+        </svg>
+        <span>TechJobs</span>
+      </div>
+      <p class="tagline">Software &middot; Engineering &middot; Programming &middot; CS</p>
+    </div>
+  </header>
+
+  <!-- Search bar -->
+  <section class="search-section">
+    <div class="container">
+      <div class="search-bar">
+        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+          viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Filter by title, company, or technology…"
+          autocomplete="off"
+        />
+        <button id="clear-search" class="clear-btn" title="Clear search" hidden>&#x2715;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Level selector -->
+  <section class="level-section">
+    <div class="container">
+      <p class="level-label">Experience Level</p>
+      <div class="level-buttons" role="group" aria-label="Experience level">
+        <button class="level-btn" data-level="entry">
+          <span class="level-icon">&#x1F331;</span>
+          <span class="level-name">Entry Level</span>
+          <span class="level-sub">0 – 2 years</span>
+        </button>
+        <button class="level-btn active" data-level="mid">
+          <span class="level-icon">&#x1F4BB;</span>
+          <span class="level-name">Mid Level</span>
+          <span class="level-sub">2 – 5 years</span>
+        </button>
+        <button class="level-btn" data-level="senior">
+          <span class="level-icon">&#x1F9E0;</span>
+          <span class="level-name">Senior Level</span>
+          <span class="level-sub">5+ years</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo mode banner -->
+  <div id="demo-banner" class="demo-banner" hidden>
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="12" y1="8" x2="12" y2="12"></line>
+      <line x1="12" y1="16" x2="12.01" y2="16"></line>
+    </svg>
+    <span><strong>Demo Mode</strong> — Live job boards are unreachable from this environment.
+      Showing curated sample listings. Run with internet access for real-time results.</span>
+  </div>
+
+  <!-- Main content -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Status bar -->
+      <div class="status-bar" id="status-bar">
+        <span id="results-count"></span>
+        <div class="source-badges" id="source-badges"></div>
+      </div>
+
+      <!-- Loading state -->
+      <div id="loading" class="loading-state" hidden>
+        <div class="spinner"></div>
+        <p>Scanning job boards…</p>
+      </div>
+
+      <!-- Error state -->
+      <div id="error-state" class="error-state" hidden>
+        <p id="error-msg"></p>
+        <button id="retry-btn" class="retry-btn">Try Again</button>
+      </div>
+
+      <!-- Empty state -->
+      <div id="empty-state" class="empty-state" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+          stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <p>No jobs found matching your search.</p>
+        <small>Try a different keyword or experience level.</small>
+      </div>
+
+      <!-- Jobs grid -->
+      <div id="jobs-grid" class="jobs-grid"></div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Aggregated from <strong>The Muse</strong>, <strong>Remotive</strong>,
+         <strong>Arbeitnow</strong> &amp; <strong>We Work Remotely</strong></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
